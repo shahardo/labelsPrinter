@@ -12,13 +12,13 @@
     --muted: #5d6b7a;
     --line: #d5dbe3;
     --accent: #1f5fbf;
-    --bg: #f3f5f8;
+    --bg: #eef3fb;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     font-family: Arial, "Segoe UI", Helvetica, sans-serif;
-    background: var(--bg);
+    background: linear-gradient(180deg, #e4edfb 0%, #f1f4fa 260px, #f6f4fb 100%) fixed;
     color: var(--ink);
   }
 
@@ -26,19 +26,25 @@
   .app { max-width: 1240px; margin: 0 auto; padding: 14px 16px 28px; }
   header.top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 2px 12px; }
   h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -.2px; }
-  h1::before { content: ""; display: inline-block; width: 4px; height: 17px; background: var(--accent); border-radius: 2px; margin-inline-end: 9px; vertical-align: -2px; }
+  h1::before { content: ""; display: inline-block; width: 5px; height: 18px; background: linear-gradient(180deg, #2563c9, #0f9b8e 60%, #d9822b);  border-radius: 2px; margin-inline-end: 9px; vertical-align: -2px; }
   .sub { color: var(--muted); margin: 0; font-size: 13px; }
 
-  .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin-bottom: 12px; }
+  .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; margin-bottom: 12px; }
   @media (max-width: 900px) { .panels { grid-template-columns: 1fr; } }
   .panel {
-    background: #fff; border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px 14px 14px; box-shadow: 0 1px 2px rgba(20,35,60,.05);
+    --pc: #1f5fbf; --pt: #eaf1fd;
+    background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--pc); border-radius: 12px;
+    padding: 0 14px 14px; box-shadow: 0 2px 8px rgba(30,60,120,.08);
+    display: flex; flex-direction: column;
   }
-  .panel h2 { font-size: 13.5px; margin: 0 0 10px; color: var(--ink); display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .panel.p1 { --pc: #2563c9; --pt: #e8f0fd; }
+  .panel.p2 { --pc: #0f9b8e; --pt: #e3f6f3; }
+  .panel.p3 { --pc: #d9822b; --pt: #fdf1e2; }
+  .panel > .stack { flex: 1 1 auto; }
+  .panel h2 { font-size: 13.5px; margin: 0 -14px 12px; padding: 9px 14px; background: var(--pt); color: var(--ink); display: flex; align-items: center; gap: 8px; font-weight: 700; }
   .panel h2 .n {
     display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
-    border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
+    border-radius: 50%; background: var(--pc); color: #fff; font-size: 12px; font-weight: 700;
   }
   .stack { display: flex; flex-direction: column; gap: 9px; }
   label.f { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); min-width: 0; }
@@ -48,7 +54,7 @@
     padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
     outline: none; transition: border-color .15s, box-shadow .15s;
   }
-  label.f input:focus, label.f select:focus, .inl input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31,95,191,.13); }
+  label.f input:focus, label.f select:focus, .inl input:focus { border-color: var(--pc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc) 18%, transparent); }
   input.num { width: 3.4em; text-align: center; padding-inline: 4px !important; }
   .inl { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
   input[type=file] { font: inherit; font-size: 12px; max-width: 100%; }
@@ -59,8 +65,8 @@
     border: 1px solid var(--line); background: #fff; color: var(--ink); transition: background .15s;
   }
   button:hover { background: #eef2f7; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; font-size: 14px; padding: 8px 22px; }
-  button.primary:hover { background: #184d9b; }
+  button.primary { background: var(--pc); border-color: var(--pc); color: #fff; font-weight: 700; font-size: 14px; padding: 8px 22px; }
+  button.primary:hover { filter: brightness(.92); background: var(--pc); }
   button:disabled { opacity: .45; cursor: not-allowed; }
   .hint { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin: 0; }
   .status { font-size: 12.5px; }
@@ -68,14 +74,15 @@
   .logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
   .lr2 { display: inline-flex; align-items: center; gap: 8px; }
   .logo-thumb { height: 30px; max-width: 90px; object-fit: contain; border: 1px dashed var(--line); border-radius: 4px; padding: 2px; background: #fff; display: none; }
-  #mapping { margin-top: 2px; padding-top: 9px; border-top: 1px solid var(--line); }
+  #mapping { margin-top: 2px; padding-top: 9px; border-top: 1px dashed #bcd0ee; }
   #mapping .f { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
   #mapping select { flex: 0 0 62%; }
 
   details.help { font-size: 12px; line-height: 1.65; color: var(--ink); }
-  details.help summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 12.5px; }
+  details.help summary { cursor: pointer; font-weight: 700; color: var(--pc); font-size: 12.5px; }
   details.help ul { margin: 6px 0 0; padding-inline-start: 18px; color: var(--muted); }
-  .prev-panel h2 { margin-bottom: 8px; }
+  .prev-panel h2 { margin-bottom: 12px; }
+  #preview { padding-bottom: 2px; }
 
   /* ---------- תצוגה מקדימה ---------- */
   #preview {
@@ -84,7 +91,7 @@
   }
   .prev-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .prev-cell .num { font-size: 11px; color: var(--muted); }
-  .prev-cell .label-sheet { box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+  .prev-cell .label-sheet { box-shadow: 0 2px 8px rgba(40,50,100,.22); border-radius: 2px; }
 
   /* ---------- התווית עצמה (מידות לפי קובץ ה-Word: 101×54 מ"מ) ---------- */
   .label-sheet {
@@ -147,7 +154,7 @@
   </header>
 
   <div class="panels">
-    <section class="panel">
+    <section class="panel p1">
       <h2><span class="n">1</span> קובץ המשתתפים</h2>
       <div class="stack">
         <input type="file" id="xlsFile" accept=".xlsx,.xls,.xlsm,.csv,.ods">
@@ -164,7 +171,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel p2">
       <h2><span class="n">2</span> פרטי האירוע</h2>
       <div class="stack">
         <label class="f">שם האירוע
@@ -181,7 +188,7 @@
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel p3">
       <h2><span class="n">3</span> הדפסה</h2>
       <div class="stack">
         <div class="inl">
@@ -215,7 +222,7 @@
     </section>
   </div>
 
-  <section class="panel prev-panel">
+  <section class="panel prev-panel" style="--pc:#7a5bc7; --pt:#f0ebfb">
     <h2>תצוגה מקדימה <span id="prevCount" style="color:var(--muted); font-weight:400; font-size:12px"></span></h2>
     <div id="preview"><div class="hint">טרם נטען קובץ. כך תיראה תווית לדוגמה:</div></div>
   </section>
