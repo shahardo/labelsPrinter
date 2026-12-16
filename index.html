@@ -23,46 +23,64 @@
   }
 
   /* ---------- מסך הבקרה ---------- */
-  .app { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  .app { max-width: 1240px; margin: 0 auto; padding: 14px 16px 28px; }
+  header.top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 2px 12px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -.2px; }
+  h1::before { content: ""; display: inline-block; width: 4px; height: 17px; background: var(--accent); border-radius: 2px; margin-inline-end: 9px; vertical-align: -2px; }
+  .sub { color: var(--muted); margin: 0; font-size: 13px; }
+
+  .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin-bottom: 12px; }
+  @media (max-width: 900px) { .panels { grid-template-columns: 1fr; } }
   .panel {
-    background: #fff; border: 1px solid var(--line); border-radius: 10px;
-    padding: 16px 18px; margin-bottom: 14px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px 14px; box-shadow: 0 1px 2px rgba(20,35,60,.05);
   }
-  .panel h2 { font-size: 15px; margin: 0 0 12px; color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 18px; }
-  label.f { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); }
-  label.f input[type=text], label.f select, label.f input[type=number] {
-    font: inherit; font-size: 15px; color: var(--ink);
-    padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+  .panel h2 { font-size: 13.5px; margin: 0 0 10px; color: var(--ink); display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .panel h2 .n {
+    display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
   }
-  input[type=file] { font: inherit; font-size: 13px; }
-  .chk { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--ink); }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .stack { display: flex; flex-direction: column; gap: 9px; }
+  label.f { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); min-width: 0; }
+  .f { min-width: 0; font-size: 12px; color: var(--muted); }
+  label.f input[type=text], label.f select, label.f input[type=number], .inl input[type=number] {
+    font: inherit; font-size: 13px; color: var(--ink);
+    padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  label.f input:focus, label.f select:focus, .inl input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31,95,191,.13); }
+  input.num { width: 3.4em; text-align: center; padding-inline: 4px !important; }
+  .inl { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  input[type=file] { font: inherit; font-size: 12px; max-width: 100%; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chk { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink); }
   button {
-    font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 7px; cursor: pointer;
-    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font: inherit; font-size: 12.5px; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); transition: background .15s;
   }
   button:hover { background: #eef2f7; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; font-size: 16px; padding: 11px 26px; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; font-size: 14px; padding: 8px 22px; }
   button.primary:hover { background: #184d9b; }
   button:disabled { opacity: .45; cursor: not-allowed; }
-  .hint { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
-  .status { font-size: 14px; margin-top: 8px; }
+  .hint { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin: 0; }
+  .status { font-size: 12.5px; }
   .status.ok { color: #1a7a3c; } .status.err { color: #b3261e; }
-  .logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
-  .f { min-width: 0; }
-  .logo-thumb { height: 44px; max-width: 120px; object-fit: contain; border: 1px dashed var(--line); border-radius: 4px; padding: 2px; background: #fff; display: none; }
+  .logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+  .lr2 { display: inline-flex; align-items: center; gap: 8px; }
+  .logo-thumb { height: 30px; max-width: 90px; object-fit: contain; border: 1px dashed var(--line); border-radius: 4px; padding: 2px; background: #fff; display: none; }
+  #mapping { margin-top: 2px; padding-top: 9px; border-top: 1px solid var(--line); }
+  #mapping .f { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  #mapping select { flex: 0 0 62%; }
 
-  details.help { font-size: 13.5px; line-height: 1.75; }
-  details.help summary { cursor: pointer; font-weight: 700; color: var(--accent); }
-  details.help ul { margin: 8px 0 0; padding-inline-start: 20px; }
+  details.help { font-size: 12px; line-height: 1.65; color: var(--ink); }
+  details.help summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 12.5px; }
+  details.help ul { margin: 6px 0 0; padding-inline-start: 18px; color: var(--muted); }
+  .prev-panel h2 { margin-bottom: 8px; }
 
   /* ---------- תצוגה מקדימה ---------- */
   #preview {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--label-w) + 14px), 1fr));
-    gap: 14px; justify-items: center;
+    display: grid; grid-template-columns: repeat(auto-fill, var(--label-w));
+    gap: 12px 14px; justify-content: start; justify-items: center;
   }
   .prev-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .prev-cell .num { font-size: 11px; color: var(--muted); }
@@ -123,83 +141,84 @@
 </head>
 <body>
 <div class="app">
-  <h1>מדפיס תגי שם</h1>
-  <p class="sub">טוענים קובץ אקסל, ממלאים את שם האירוע, ומקבלים דף הדפסה מוכן למדפסת המדבקות (תווית 101×54 מ"מ, תג שם).</p>
+  <header class="top">
+    <h1>מדפיס תגי שם</h1>
+    <p class="sub">אקסל &larr; תוויות להדפסה במדפסת מדבקות (101×54 מ"מ)</p>
+  </header>
 
-  <div class="panel">
-    <h2>1. קובץ המשתתפים</h2>
-    <div class="row">
-      <input type="file" id="xlsFile" accept=".xlsx,.xls,.xlsm,.csv,.ods">
-      <button type="button" id="sampleBtn">הורדת קובץ אקסל לדוגמה</button>
-    </div>
-    <div id="status" class="status"></div>
-    <p class="hint">עמודות נדרשות (בשורה הראשונה): <b>שם מלא</b>, <b>שם האירגון</b>, <b>קבוצת דיון</b>. הקובץ נקרא בדפדפן בלבד — שום מידע לא נשלח לשום מקום.</p>
-    <div class="grid" id="mapping" style="display:none; margin-top:12px">
-      <label class="f">עמודת שם מלא <select id="mapName"></select></label>
-      <label class="f">עמודת שם האירגון <select id="mapOrg"></select></label>
-      <label class="f">עמודת קבוצת דיון <select id="mapGroup"></select></label>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h2>2. פרטי האירוע</h2>
-    <div class="grid">
-      <label class="f">שם האירוע
-        <input type="text" id="eventName" placeholder="לדוגמה: כנס אנרגיה 2026">
-      </label>
-      <div class="f">לוגו האירוע (אופציונלי)
-        <div class="logo-row">
-          <input type="file" id="logoFile" accept="image/*">
-          <img id="logoThumb" class="logo-thumb" alt="">
-          <button type="button" id="logoClear" style="display:none">הסר</button>
+  <div class="panels">
+    <section class="panel">
+      <h2><span class="n">1</span> קובץ המשתתפים</h2>
+      <div class="stack">
+        <input type="file" id="xlsFile" accept=".xlsx,.xls,.xlsm,.csv,.ods">
+        <div class="row">
+          <button type="button" id="sampleBtn">הורדת קובץ לדוגמה</button>
+          <span id="status" class="status"></span>
+        </div>
+        <p class="hint">שורה ראשונה: <b>שם מלא</b>, <b>שם האירגון</b>, <b>קבוצת דיון</b>. הקובץ נקרא בדפדפן בלבד ולא נשלח לשום מקום.</p>
+        <div class="stack" id="mapping" style="display:none">
+          <label class="f">שם מלא <select id="mapName"></select></label>
+          <label class="f">שם האירגון <select id="mapOrg"></select></label>
+          <label class="f">קבוצת דיון <select id="mapGroup"></select></label>
         </div>
       </div>
-      <label class="f">גובה לוגו האירוע (מ"מ)
-        <input type="number" id="logoH" value="9" min="3" max="14" step="0.5">
-      </label>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <label class="chk"><input type="checkbox" id="showMinistry" checked> הצג את לוגו משרד האנרגיה והתשתיות (למעלה)</label>
-    </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="n">2</span> פרטי האירוע</h2>
+      <div class="stack">
+        <label class="f">שם האירוע
+          <input type="text" id="eventName" placeholder="לדוגמה: כנס אנרגיה 2026">
+        </label>
+        <div class="f">לוגו האירוע (אופציונלי)
+          <div class="logo-row" style="margin-top:3px">
+            <input type="file" id="logoFile" accept="image/*">
+            <span class="lr2"><img id="logoThumb" class="logo-thumb" alt=""><button type="button" id="logoClear" style="display:none">הסר</button></span>
+          </div>
+        </div>
+        <div class="inl">גובה הלוגו <input type="number" id="logoH" class="num" value="9" min="3" max="14" step="0.5"> מ"מ</div>
+        <label class="chk"><input type="checkbox" id="showMinistry" checked> לוגו משרד האנרגיה והתשתיות בראש התווית</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="n">3</span> הדפסה</h2>
+      <div class="stack">
+        <div class="inl">
+          מתווית <input type="number" id="fromN" class="num" min="1" value="1">
+          עד <input type="number" id="toN" class="num" min="1" value="1">
+          <span id="countInfo" class="status"></span>
+        </div>
+        <label class="f">סיבוב (אם התווית יוצאת מסובבת / חתוכה)
+          <select id="rotate">
+            <option value="0">ללא סיבוב (101×54 לרוחב)</option>
+            <option value="90">90° עם כיוון השעון (54×101)</option>
+            <option value="-90">90° נגד כיוון השעון (54×101)</option>
+          </select>
+        </label>
+        <div class="row">
+          <button type="button" class="primary" id="printBtn" disabled>הדפסה</button>
+          <button type="button" id="printOneBtn" disabled>תווית אחת לבדיקה</button>
+        </div>
+        <details class="help">
+          <summary>הוראות הדפסה למדפסת המדבקות</summary>
+          <ul>
+            <li>בחלון ההדפסה בחרו במדפסת <b>DYMO LabelWriter</b>.</li>
+            <li>גודל נייר: תג שם <b>54×101 מ"מ</b> (האתר מבקש אותו אוטומטית).</li>
+            <li><b>שוליים: ללא</b>, קנה מידה <b>100%</b>, בלי כותרות ותחתיות.</li>
+            <li>כל תווית יוצאת כעמוד נפרד — תווית אחת לכל שם.</li>
+            <li>התחילו ב"תווית אחת לבדיקה"; אם יצאה מסובבת או הפוכה, נסו אפשרות אחרת בשדה "סיבוב".</li>
+            <li>אפשר גם לשמור כ-PDF ולפתוח בתוכנת DYMO Connect.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
   </div>
 
-  <div class="panel">
-    <h2>3. הדפסה</h2>
-    <div class="grid">
-      <label class="f">להדפיס מתווית מספר <input type="number" id="fromN" min="1" value="1"></label>
-      <label class="f">עד תווית מספר <input type="number" id="toN" min="1" value="1"></label>
-    </div>
-    <div class="grid" style="margin-top:12px">
-      <label class="f">סיבוב התווית (אם המדפסת מוציאה אותה מסובבת / חתוכה)
-        <select id="rotate">
-          <option value="0">ללא סיבוב (101×54 לרוחב)</option>
-          <option value="90">סיבוב 90° עם כיוון השעון (54×101 לאורך)</option>
-          <option value="-90">סיבוב 90° נגד כיוון השעון (54×101 לאורך)</option>
-        </select>
-      </label>
-    </div>
-    <div class="row" style="margin-top:14px">
-      <button type="button" class="primary" id="printBtn" disabled>הדפסה</button>
-      <button type="button" id="printOneBtn" disabled>הדפסת תווית ראשונה לבדיקה</button>
-      <span id="countInfo" class="status"></span>
-    </div>
-    <details class="help" style="margin-top:14px">
-      <summary>הוראות הדפסה למדפסת המדבקות</summary>
-      <ul>
-        <li>בחלון ההדפסה של הדפדפן (Chrome / Edge) בחרו במדפסת <b>DYMO LabelWriter</b>.</li>
-        <li>גודל הנייר: תווית תג שם בגודל <b>54×101 מ"מ</b> (Name Badge). האתר מבקש את הגודל הזה אוטומטית; אם הדפדפן מציג גודל אחר — בחרו אותו ידנית.</li>
-        <li><b>שוליים: ללא (None)</b>, קנה מידה: <b>100%</b> / "גודל בפועל" (לא "התאם לעמוד"), ובטלו "כותרות ותחתיות".</li>
-        <li>כל תווית יוצאת כעמוד נפרד, כך שהמדפסת מוציאה תווית אחת לכל שם.</li>
-        <li>מומלץ להתחיל ב"הדפסת תווית ראשונה לבדיקה". אם התווית יצאה מסובבת או הפוכה — נסו אחת מאפשרויות "סיבוב התווית".</li>
-        <li>אפשר גם לשמור כ-PDF (בחרו "שמירה כ-PDF" כמדפסת) ולפתוח את ה-PDF בתוכנת DYMO Connect.</li>
-      </ul>
-    </details>
-  </div>
-
-  <div class="panel">
-    <h2>תצוגה מקדימה <span id="prevCount" style="color:var(--muted); font-weight:400"></span></h2>
+  <section class="panel prev-panel">
+    <h2>תצוגה מקדימה <span id="prevCount" style="color:var(--muted); font-weight:400; font-size:12px"></span></h2>
     <div id="preview"><div class="hint">טרם נטען קובץ. כך תיראה תווית לדוגמה:</div></div>
-  </div>
+  </section>
 </div>
 
 <div id="printArea"></div>
@@ -351,7 +370,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     $('fromN').max = $('toN').max = n || 1;
     $('fromN').value = 1; $('toN').value = n || 1;
     $('printBtn').disabled = $('printOneBtn').disabled = !n;
-    $('countInfo').textContent = n ? 'ייצאו ' + n + ' תוויות' : '';
+    $('countInfo').textContent = n ? '(' + n + ' תוויות)' : '';
     renderPreview();
   }
 
@@ -373,7 +392,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
     var b = Math.max(a, Math.min(n, parseInt($('toN').value, 10) || n));
     return [a, b];
   }
-  function updateCount() { if (state.people.length) { var r = range(); $('countInfo').textContent = 'ייצאו ' + (r[1] - r[0] + 1) + ' תוויות'; } }
+  function updateCount() { if (state.people.length) { var r = range(); $('countInfo').textContent = '(' + (r[1] - r[0] + 1) + ' תוויות)'; } }
 
   $('sampleBtn').addEventListener('click', function () {
     var aoa = [['שם מלא', 'שם האירגון', 'קבוצת דיון']].concat(SAMPLE.map(function (p) { return [p.name, p.org, p.group]; }));
